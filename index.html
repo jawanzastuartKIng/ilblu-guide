@@ -1,95 +1,38 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-<title>Il Blu Welcome Guide</title>
-
-<script src="https://unpkg.com/page-flip/dist/js/page-flip.browser.js"></script>
-
-<style>
-body{
-    margin:0;
-    background:#000;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
-
-#book{
-    width:100vw,
-    height:100vh,
-}
-
-.page{
-    background:white;
-}
-
-.page img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Il Blu Apartment House Rules and Guest Guide">
+  <meta name="theme-color" content="#090a0c">
+  <title>Il Blu Welcome Guide</title>
+  <link rel="stylesheet" href="styles.css?v=20261229">
 </head>
-
 <body>
-
-<div id="book">
-
-<div class="page"><img src="CoverV2_Page_01.jpg"></div>
-<div class="page"><img src="CoverV2_Page_02.jpg"></div>
-<div class="page"><img src="CoverV2_Page_03.jpg"></div>
-<div class="page"><img src="CoverV2_Page_04.jpg"></div>
-<div class="page"><img src="CoverV2_Page_05.jpg"></div>
-<div class="page"><img src="CoverV2_Page_06.jpg"></div>
-<div class="page"><img src="CoverV2_Page_06_1.jpg"></div>
-<div class="page"><img src="CoverV2_Page_07.jpg"></div>
-<div class="page"><img src="CoverV2_Page_08.jpg"></div>
-<div class="page"><img src="CoverV2_Page_09.jpg"></div>
-<div class="page"><img src="CoverV2_Page_10.jpg"></div>
-<div class="page"><img src="CoverV2_Page_11.jpg"></div>
-<div class="page"><img src="CoverV2_Page_12.jpg"></div>
-
-</div>
-
-<script>
-
-const pageFlip = new St.PageFlip(
-    document.getElementById("book"),
-    {
-        width:800,
-        height:1200,
-
-        size:"stretch",
-
-        minWidth:315,
-        maxWidth:2000,
-
-        minHeight:420,
-        maxHeight:3000,
-
-        showCover:true,
-
-        mobileScrollSupport:false,
-
-        useMouseEvents:true,
-
-        swipeDistance:30,
-
-        flippingTime:500,
-
-        maxShadowOpacity:0.3
-    }
-);
-
-pageFlip.loadFromHTML(
-    document.querySelectorAll(".page")
-);
-
-</script>
-
+  <main class="viewer-shell" id="viewerShell">
+    <div class="wood" aria-hidden="true"></div>
+    <header class="floating-header">
+      <div class="title-wrap"><span class="book-icon">▰</span><div><h1 id="publicationTitle">Il Blu Welcome Guide</h1><p id="pageStatus">Preparing publication…</p></div></div>
+      <div class="header-actions"><button class="round-button" id="openButton" aria-label="Open another PDF" title="Open another PDF">＋</button><button class="round-button" id="shareButton" title="Share" aria-label="Share guide">↗</button><button class="round-button" id="fullscreenButton" title="Fullscreen" aria-label="Fullscreen">⛶</button></div>
+    </header>
+    <section class="book-stage" id="dropZone" aria-label="Publication viewer">
+      <button class="page-arrow previous" id="previousPage" aria-label="Previous page">‹</button>
+      <div class="book-mount" id="bookMount"><div class="flipbook" id="flipbook"></div></div>
+      <button class="page-arrow next" id="nextPage" aria-label="Next page">›</button>
+      <section class="welcome" id="welcome" hidden><div class="welcome-mark">◩</div><h2>Open a publication</h2><p>Choose a PDF or drag it onto this screen.</p><button class="primary-button" id="welcomeOpen">Choose PDF</button></section>
+      <div class="loading" id="loading"><span class="spinner"></span><div><strong id="loadingText">Opening publication…</strong><small id="loadingProgress">Please wait</small></div></div>
+      <div class="drop-message" id="dropMessage">Drop PDF to open</div>
+    </section>
+    <nav class="control-dock" id="controlDock" aria-label="Flipbook controls">
+      <button class="dock-button" id="thumbButton" aria-label="Thumbnails" title="Thumbnails">▦</button><button class="dock-button" id="firstPage" aria-label="First page" title="First page">⇤</button><button class="dock-button desktop-nav" id="dockPrevious" aria-label="Previous page" title="Previous page">←</button>
+      <label class="page-counter"><span class="sr-only">Page</span><input id="pageInput" inputmode="numeric" value="1" aria-label="Current page"><span id="pageTotal">/ 1</span></label>
+      <button class="dock-button desktop-nav" id="dockNext" aria-label="Next page" title="Next page">→</button><button class="dock-button" id="lastPage" aria-label="Last page" title="Last page">⇥</button><span class="dock-divider"></span><button class="dock-button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button class="dock-button" id="zoomIn" aria-label="Zoom in" title="Zoom in">＋</button><a class="dock-button" id="downloadButton" href="#" download title="Download guide as PDF" aria-label="Download guide as PDF">⇩</a>
+    </nav>
+    <aside class="thumb-drawer" id="thumbDrawer" hidden><div class="drawer-head"><strong>Pages</strong><button class="round-button" id="closeThumbs" aria-label="Close thumbnails">×</button></div><div class="thumb-grid" id="thumbGrid"></div></aside>
+  </main>
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+  <script src="config.js?v=20261229"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="app.js?v=20261229" type="module"></script>
 </body>
 </html>
