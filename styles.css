@@ -26,15 +26,13 @@
 .book-closed-back .stf__parent::before,.book-closed-back .stf__parent::after{left:0;transform:translate(-5px,5px)}
 .book-closed-front .page-cover,.book-closed-back .page-cover{box-shadow:4px 6px 7px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.14)}
 
-.wood {
-  background: url("Background.jpg") center center / cover no-repeat !important;
-  filter: none;
-}
+.wood{background:radial-gradient(ellipse at 50% 40%,#263b4d 0%,#122435 49%,#071421 100%)!important;filter:none}
 
-.wood::after {
-  background: rgba(0, 0, 0, 0.15);
-  mix-blend-mode: normal;
-}
+.wood::after{background:repeating-linear-gradient(118deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);mix-blend-mode:normal}
 
 /* Il Blu: preserve the artwork's aspect ratio; thumbnail images use the same layout as rendered PDFs. */
 .page>img{object-fit:contain}.thumb img{display:block;width:100%;height:auto;aspect-ratio:1650/2550;object-fit:contain;background:#fff;border-radius:4px}.thumb-drawer[hidden],.control-dock[hidden],.dock-button[hidden]{display:none!important}.page.stf__item.--left::before{right:0;background:linear-gradient(to left,rgba(0,0,0,.32),rgba(0,0,0,.12) 22%,transparent 100%)}.page.stf__item.--right::before{left:0;background:linear-gradient(to right,rgba(0,0,0,.32),rgba(0,0,0,.12) 22%,transparent 100%)}.book-closed-front .page::before,.book-closed-back .page::before{display:none}.page-number{pointer-events:none}.page-arrow:focus-visible,.dock-button:focus-visible,.round-button:focus-visible,.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.book-stage{touch-action:none}.thumb-grid{touch-action:pan-y}.book-mount{overflow:visible}.single-page.book-closed-front .stf__parent::before,.single-page.book-closed-back .stf__parent::before,.single-page.book-closed-front .stf__parent::after,.single-page.book-closed-back .stf__parent::after{width:100%;left:0}.wood{background-color:#071421!important}
+
+/* Fit the whole spread inside the stage, away from the header and controls. */
+.book-mount{display:flex;justify-content:center;align-items:center;--stage-reserved:146px}.flipbook{width:min(100%,calc((100dvh - var(--stage-reserved)) * 1.2941176))!important;flex:none}.floating-header{background:linear-gradient(180deg,rgba(5,9,16,.94),rgba(5,9,16,.45),transparent)}
+@media(max-width:780px){.book-mount{--stage-reserved:130px}}@media(orientation:landscape) and (max-height:600px){.book-mount{--stage-reserved:115px}}.viewer-shell.mobile-landscape .book-mount{--stage-reserved:110px}
